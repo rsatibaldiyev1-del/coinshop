@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coin Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🪙 COIN<span>SHOP</span></div>
+
+  <nav>
+    <a href="#home">Bosh sahifa</a>
+    <a href="#products">Coinlar</a>
+    <a href="#about">Biz haqimizda</a>
+  </nav>
+
+  <button class="cart-btn" onclick="openCart()">
+    🛒 Savatcha <span id="cart-count">0</span>
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="tag">PREMIUM COIN STORE</p>
+    <h1>Raqamli dunyoda<br>
+      <span>o'z boyligingni</span> yarat!
+    </h1>
+    <p>Sevimli coinlaringizni bir joydan toping.
+       Oson, qulay va zamonaviy xaridlar.</p>
+    <a href="#products" class="main-btn">Xarid qilish →</a>
+  </div>
+  <div class="hero-coin">₿</div>
+</section>
+
+<section class="products" id="products">
+  <h2>Bizning <span>coinlar</span></h2>
+  <p class="subtitle">O'zingizga yoqqan coinni tanlang</p>
+
+  <input
+    type="text"
+    id="search"
+    placeholder="🔍 Coin qidirish..."
+  >
+
+  <div class="categories">
+    <button class="active" onclick="filterCoins('all',this)">Barchasi</button>
+    <button onclick="filterCoins('popular',this)">Mashhur</button>
+    <button onclick="filterCoins('game',this)">Game</button>
+    <button onclick="filterCoins('crypto',this)">Crypto</button>
+  </div>
+
+  <div class="product-grid" id="product-list"></div>
+</section>
+
+<section class="about" id="about">
+  <h2>Nima uchun <span>COIN SHOP?</span></h2>
+  <div class="features">
+    <div>⚡<h3>Tezkor</h3><p>Qulay xarid jarayoni</p></div>
+    <div>🔒<h3>Xavfsiz</h3><p>Demo do'kon interfeysi</p></div>
+    <div>💎<h3>Sifatli</h3><p>Zamonaviy dizayn</p></div>
+  </div>
+</section>
+
+<footer>
+  <h2>🪙 COIN SHOP</h2>
+  <p>© 2026 Coin Shop. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<div class="cart-modal" id="cart-modal">
+  <div class="cart-box">
+    <button class="close" onclick="closeCart()">✕</button>
+    <h2>🛒 Savatcha</h2>
+    <div id="cart-items"></div>
+    <h3>Jami: <span id="total">0</span> so'm</h3>
+    <button class="checkout" onclick="checkout()">Buyurtma berish</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
